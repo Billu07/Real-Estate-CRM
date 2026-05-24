@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Autolinium Real Estate ERP - Executive Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-left"></div>
+    <div class="ambient ambient-right"></div>
+
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <div class="brand-mark">AE</div>
+          <div>
+            <h1>Autolinium ERP</h1>
+            <p>Real Estate Command Suite</p>
+          </div>
+        </div>
+
+        <label class="project-switcher" for="projectSelector">
+          <span>Active Project</span>
+          <select id="projectSelector">
+            <option value="purbachal">Purbachal Skyline Residency</option>
+            <option value="uttara">Uttara Lakeside Heights</option>
+            <option value="chattogram">Chattogram Bay Terraces</option>
+          </select>
+        </label>
+
+        <nav class="module-nav" id="moduleNav">
+          <button class="module-tab active" data-module="command-center">Command Center</button>
+          <button class="module-tab" data-module="sales-crm">Sales CRM</button>
+          <button class="module-tab" data-module="project-inventory">Project & Inventory</button>
+          <button class="module-tab" data-module="booking-collection">Booking & Collection</button>
+          <button class="module-tab" data-module="construction">Construction Tracker</button>
+          <button class="module-tab" data-module="legal">Legal & Compliance</button>
+          <button class="module-tab" data-module="finance">Accounts & Finance</button>
+          <button class="module-tab" data-module="landowner">Landowner JV</button>
+          <button class="module-tab" data-module="customer-care">Customer Care</button>
+          <button class="module-tab" data-module="reporting">Reports & BI</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <h3>Today Focus</h3>
+          <ul>
+            <li>7 buyer follow-up calls due</li>
+            <li>4 RAJUK submission checks pending</li>
+            <li>2 site milestone photos missing</li>
+          </ul>
+          <p class="support">Client Helpdesk: +880 1712-ERP-911</p>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="clock" id="liveClock"></p>
+            <h2 id="moduleHeading">Command Center</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-btn" id="refreshPulse">Refresh Pulse</button>
+            <button class="secondary-btn" id="openTaskModal">Quick Task</button>
+            <button class="primary-btn">New Booking</button>
+          </div>
+        </header>
+
+        <section class="module-view active" id="command-center">
+          <div class="kpi-grid">
+            <article class="kpi-card" data-kpi="available-units">
+              <p class="kpi-label">Available Units</p>
+              <h3 class="kpi-value" id="kpiAvailable">126</h3>
+              <p class="kpi-meta positive">+8 this week</p>
+            </article>
+            <article class="kpi-card" data-kpi="sold-units">
+              <p class="kpi-label">Sold Units</p>
+              <h3 class="kpi-value" id="kpiSold">214</h3>
+              <p class="kpi-meta positive">93% of target</p>
+            </article>
+            <article class="kpi-card" data-kpi="collection">
+              <p class="kpi-label">This Month Collection</p>
+              <h3 class="kpi-value" id="kpiCollection">Tk 12.8 Cr</h3>
+              <p class="kpi-meta positive">+11.6% vs last month</p>
+            </article>
+            <article class="kpi-card" data-kpi="overdue">
+              <p class="kpi-label">Overdue EMI</p>
+              <h3 class="kpi-value" id="kpiOverdue">Tk 1.9 Cr</h3>
+              <p class="kpi-meta alert">19 accounts need action</p>
+            </article>
+            <article class="kpi-card" data-kpi="progress">
+              <p class="kpi-label">Construction Progress</p>
+              <h3 class="kpi-value" id="kpiProgress">68%</h3>
+              <p class="kpi-meta positive">Tower B ahead by 5 days</p>
+            </article>
+            <article class="kpi-card" data-kpi="handover">
+              <p class="kpi-label">Upcoming Handover</p>
+              <h3 class="kpi-value" id="kpiHandover">42 Units</h3>
+              <p class="kpi-meta">Next 90 days</p>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <article class="panel pipeline-panel">
+              <div class="panel-head">
+                <h3>Sales Pipeline</h3>
+                <span>Live Funnel</span>
+              </div>
+              <div class="pipeline-columns" id="pipelineColumns">
+                <div class="pipe-stage">
+                  <h4>New Leads</h4>
+                  <p>68</p>
+                  <span>Tk 98 Cr potential</span>
+                </div>
+                <div class="pipe-stage">
+                  <h4>Site Visit</h4>
+                  <p>31</p>
+                  <span>Tk 47 Cr potential</span>
+                </div>
+                <div class="pipe-stage">
+                  <h4>Negotiation</h4>
+                  <p>17</p>
+                  <span>Tk 25 Cr potential</span>
+                </div>
+                <div class="pipe-stage">
+                  <h4>Token Paid</h4>
+                  <p>11</p>
+                  <span>Tk 16 Cr locked</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="panel cashflow-panel">
+              <div class="panel-head">
+                <h3>Collection Pulse (Last 6 Months)</h3>
+                <span>Target vs Actual</span>
+              </div>
+              <div class="bars" id="cashflowBars">
+                <div class="bar-group" data-month="Jan">
+                  <div class="bar target" style="height: 58%"></div>
+                  <div class="bar actual" style="height: 64%"></div>
+                </div>
+                <div class="bar-group" data-month="Feb">
+                  <div class="bar target" style="height: 62%"></div>
+                  <div class="bar actual" style="height: 61%"></div>
+                </div>
+                <div class="bar-group" data-month="Mar">
+                  <div class="bar target" style="height: 68%"></div>
+                  <div class="bar actual" style="height: 70%"></div>
+                </div>
+                <div class="bar-group" data-month="Apr">
+                  <div class="bar target" style="height: 72%"></div>
+                  <div class="bar actual" style="height: 76%"></div>
+                </div>
+                <div class="bar-group" data-month="May">
+                  <div class="bar target" style="height: 76%"></div>
+                  <div class="bar actual" style="height: 82%"></div>
+                </div>
+                <div class="bar-group" data-month="Jun">
+                  <div class="bar target" style="height: 80%"></div>
+                  <div class="bar actual" style="height: 78%"></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Critical Alerts</h3>
+                <span>Priority queue</span>
+              </div>
+              <ul class="alert-list" id="criticalAlerts">
+                <li>
+                  <strong>Collection Risk:</strong> Flat B-09 overdue 47 days (Tk 8.2L)
+                  <button class="link-btn">Assign Recovery</button>
+                </li>
+                <li>
+                  <strong>Approval Deadline:</strong> RAJUK structural file submission within 3 days
+                  <button class="link-btn">Open Checklist</button>
+                </li>
+                <li>
+                  <strong>Construction Delay:</strong> Tower C lift installation lagging by 6 days
+                  <button class="link-btn">Escalate Vendor</button>
+                </li>
+              </ul>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Execution Board (আজকের কাজ)</h3>
+                <span>Team sync</span>
+              </div>
+              <ul class="task-list" id="priorityTasks">
+                <li><input type="checkbox" checked /> Meet landowner group - Block E JV ratio closure</li>
+                <li><input type="checkbox" /> Send demand letters for June installment (24 customers)</li>
+                <li><input type="checkbox" /> Finalize handover snag list for Tower A 12th floor</li>
+                <li><input type="checkbox" /> Verify 9 NID documents in legal queue</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="module-view" id="sales-crm">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Lead Intelligence Hub</h3>
+              <span>Acquisition to closure</span>
+            </div>
+            <div class="filter-row">
+              <input id="leadSearch" type="text" placeholder="Search lead, phone, or location" />
+              <select id="leadSourceFilter">
+                <option value="all">All Sources</option>
+                <option value="facebook">Facebook</option>
+                <option value="property-portal">Property Portal</option>
+                <option value="referral">Referral</option>
+                <option value="walk-in">Walk-in</option>
+              </select>
+              <select id="leadStatusFilter">
+                <option value="all">All Stages</option>
+                <option value="new">New</option>
+                <option value="visit">Site Visit</option>
+                <option value="negotiation">Negotiation</option>
+                <option value="token">Token Paid</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Lead Name</th>
+                    <th>Phone</th>
+                    <th>Location</th>
+                    <th>Budget</th>
+                    <th>Source</th>
+                    <th>Stage</th>
+                    <th>Next Follow-up</th>
+                  </tr>
+                </thead>
+                <tbody id="leadTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Follow-up Planner</h3>
+                <span>Auto timeline</span>
+              </div>
+              <form id="followupForm" class="form-grid">
+                <label>
+                  Lead Name
+                  <input required name="leadName" type="text" placeholder="e.g. Farhan Ahmed" />
+                </label>
+                <label>
+                  Phone
+                  <input required name="phone" type="text" placeholder="01XXXXXXXXX" />
+                </label>
+                <label>
+                  Preferred Unit Type
+                  <select name="unitType">
+                    <option>3 Bed Apartment</option>
+                    <option>4 Bed Apartment</option>
+                    <option>Commercial Space</option>
+                    <option>Penthouse</option>
+                  </select>
+                </label>
+                <label>
+                  Budget (Tk)
+                  <input required name="budget" type="number" min="1000000" step="50000" />
+                </label>
+                <label>
+                  Follow-up Date
+                  <input required name="followDate" type="date" />
+                </label>
+                <label>
+                  Assign Executive
+                  <select name="executive">
+                    <option>Tanvir (Senior Manager)</option>
+                    <option>Nabila (CRM Lead)</option>
+                    <option>Rafi (Sales Executive)</option>
+                  </select>
+                </label>
+                <label class="full-row">
+                  Context Note
+                  <textarea
+                    name="note"
+                    rows="2"
+                    placeholder="Example: wants corner unit with 2 balconies, prefers east-facing"
+                  ></textarea>
+                </label>
+                <button class="primary-btn" type="submit">Save Follow-up</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Follow-up Timeline</h3>
+                <span>Live queue</span>
+              </div>
+              <ul class="timeline" id="followupTimeline">
+                <li>
+                  <p><strong>May 24:</strong> Nabila -> Rezaul Karim (Token confirmation call)</p>
+                  <span>Priority: High</span>
+                </li>
+                <li>
+                  <p><strong>May 25:</strong> Tanvir -> Shamim Family (Site visit re-schedule)</p>
+                  <span>Priority: Medium</span>
+                </li>
+                <li>
+                  <p><strong>May 26:</strong> Rafi -> Sumaiya Akter (EMI plan explanation)</p>
+                  <span>Priority: Medium</span>
+                </li>
+              </ul>
+
+              <div class="script-box">
+                <h4>Conversion Script Cue (বাংলা)</h4>
+                <p>
+                  "স্যার, ইউনিটটা ৩ দিনের মধ্যে ব্লক করতে পারলে বর্তমান রেটে নিশ্চিত করা যাবে।
+                  চাইলে আজই আপনার নামে soft booking করে দিচ্ছি।"
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="module-view" id="project-inventory">
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Unit Inventory Matrix</h3>
+                <span>Live availability</span>
+              </div>
+              <div class="filter-row">
+                <select id="unitProjectFilter">
+                  <option value="all">All Projects</option>
+                  <option value="purbachal">Purbachal Skyline</option>
+                  <option value="uttara">Uttara Lakeside</option>
+                  <option value="chattogram">Chattogram Bay</option>
+                </select>
+                <select id="unitStatusFilter">
+                  <option value="all">All Status</option>
+                  <option value="available">Available</option>
+                  <option value="reserved">Reserved</option>
+                  <option value="sold">Sold</option>
+                  <option value="blocked">Blocked</option>
+                </select>
+                <input id="unitFloorFilter" type="text" placeholder="Filter by floor (e.g. 8)" />
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Unit</th>
+                      <th>Project</th>
+                      <th>Type</th>
+                      <th>Floor</th>
+                      <th>Size (sft)</th>
+                      <th>Rate / sft</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="unitTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel sticky-panel" id="unitDetailPanel">
+              <div class="panel-head">
+                <h3>Unit Insight</h3>
+                <span>Click a row</span>
+              </div>
+              <div id="unitDetailContent" class="detail-card">
+                <p>Select a unit to view pricing, facing, booking risk, and legal readiness.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Pricing Strategy Control</h3>
+              <span>Segment wise</span>
+            </div>
+            <div class="segment-grid">
+              <div>
+                <h4>Floor Premium</h4>
+                <p>+Tk 180/sft above 8th floor</p>
+              </div>
+              <div>
+                <h4>Corner Premium</h4>
+                <p>+Tk 220/sft for dual view units</p>
+              </div>
+              <div>
+                <h4>Quick Move Inventory</h4>
+                <p>2.5% cash discount for handover-ready stock</p>
+              </div>
+              <div>
+                <h4>Corporate Bulk Sale</h4>
+                <p>Min 3 units -> custom board approval workflow</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-view" id="booking-collection">
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Booking Desk</h3>
+                <span>Customer onboarding</span>
+              </div>
+              <form id="bookingForm" class="form-grid">
+                <label>
+                  Customer Full Name
+                  <input required name="customerName" type="text" placeholder="e.g. Nusrat Jahan" />
+                </label>
+                <label>
+                  NID Number
+                  <input required name="nid" type="text" placeholder="10/13/17 digit" />
+                </label>
+                <label>
+                  Unit Code
+                  <input required name="unitCode" type="text" placeholder="A-09-04" />
+                </label>
+                <label>
+                  Total Agreement Value (Tk)
+                  <input id="totalValue" required name="totalValue" type="number" min="1000000" step="50000" value="9800000" />
+                </label>
+                <label>
+                  Down Payment %
+                  <input id="downPercent" required name="downPercent" type="number" min="5" max="90" value="25" />
+                </label>
+                <label>
+                  Installment Months
+                  <input id="installmentMonths" required name="installmentMonths" type="number" min="6" max="96" value="36" />
+                </label>
+                <label>
+                  Payment Channel
+                  <select name="channel">
+                    <option>bKash Merchant</option>
+                    <option>Nagad Merchant</option>
+                    <option>Bank Transfer</option>
+                    <option>Cheque</option>
+                  </select>
+                </label>
+                <label>
+                  Nominee Name
+                  <input name="nominee" type="text" placeholder="Optional" />
+                </label>
+                <button class="primary-btn" type="submit">Generate Schedule</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Installment Schedule Preview</h3>
+                <span>Auto-calculated</span>
+              </div>
+              <div id="bookingSummary" class="summary-chip">Fill booking details to generate payment plan.</div>
+              <div class="table-wrap compact">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Installment</th>
+                      <th>Due Date</th>
+                      <th>Amount (Tk)</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="installmentTableBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Collection Recovery Radar</h3>
+              <span>Due and overdue accounts</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Unit</th>
+                    <th>Due Amount</th>
+                    <th>Due Date</th>
+                    <th>Days Late</th>
+                    <th>Recovery Owner</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="collectionTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="module-view" id="construction">
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Milestone Progress</h3>
+                <span>Site execution</span>
+              </div>
+              <ul class="milestone-list">
+                <li>
+                  <div>
+                    <strong>Tower A Structural Works</strong>
+                    <p>Expected finish: Jun 18, 2026</p>
+                  </div>
+                  <progress value="92" max="100"></progress>
+                </li>
+                <li>
+                  <div>
+                    <strong>Tower B Brick & Plaster</strong>
+                    <p>Expected finish: Jul 02, 2026</p>
+                  </div>
+                  <progress value="71" max="100"></progress>
+                </li>
+                <li>
+                  <div>
+                    <strong>Electrical Riser Installation</strong>
+                    <p>Expected finish: Jun 30, 2026</p>
+                  </div>
+                  <progress value="63" max="100"></progress>
+                </li>
+                <li>
+                  <div>
+                    <strong>Lift & Fire Safety Integration</strong>
+                    <p>Expected finish: Jul 20, 2026</p>
+                  </div>
+                  <progress value="48" max="100"></progress>
+                </li>
+              </ul>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>BOQ & Procurement Pulse</h3>
+                <span>Vendor criticals</span>
+              </div>
+              <div class="table-wrap compact">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Planned Qty</th>
+                      <th>Received</th>
+                      <th>Variance</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>MS Rod 60 Grade</td>
+                      <td>420 ton</td>
+                      <td>388 ton</td>
+                      <td>-32 ton</td>
+                      <td><span class="pill warn">Re-order</span></td>
+                    </tr>
+                    <tr>
+                      <td>Ready Mix Concrete</td>
+                      <td>6,800 cft</td>
+                      <td>6,950 cft</td>
+                      <td>+150 cft</td>
+                      <td><span class="pill ok">On Track</span></td>
+                    </tr>
+                    <tr>
+                      <td>Electrical Cable Lot 4</td>
+                      <td>12,000 m</td>
+                      <td>9,300 m</td>
+                      <td>-2,700 m</td>
+                      <td><span class="pill danger">Delayed</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="site-note">
+                <h4>Site Update</h4>
+                <p>
+                  Rain contingency activated for next 3 days. Shuttering team shifted to Tower B core zone to protect critical path.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="module-view" id="legal">
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Land Document Vault</h3>
+                <span>Due diligence readiness</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Mouza</th>
+                      <th>Khatian</th>
+                      <th>Dag</th>
+                      <th>Mutation</th>
+                      <th>Updated</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Dumni</td>
+                      <td>BS 2145</td>
+                      <td>3321, 3322</td>
+                      <td>Completed</td>
+                      <td>2026-05-18</td>
+                      <td><span class="pill ok">Verified</span></td>
+                    </tr>
+                    <tr>
+                      <td>Bhatara</td>
+                      <td>CS 1198</td>
+                      <td>891</td>
+                      <td>In Review</td>
+                      <td>2026-05-12</td>
+                      <td><span class="pill warn">Pending AC Land</span></td>
+                    </tr>
+                    <tr>
+                      <td>Halishahar</td>
+                      <td>SA 784</td>
+                      <td>112, 113</td>
+                      <td>Completed</td>
+                      <td>2026-05-06</td>
+                      <td><span class="pill ok">Verified</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Compliance Checklist</h3>
+                <span>Authority submissions</span>
+              </div>
+              <ul class="task-list">
+                <li><input type="checkbox" checked /> RAJUK architectural plan approval copy attached</li>
+                <li><input type="checkbox" checked /> Soil test + structural stability report verified</li>
+                <li><input type="checkbox" /> Fire service NOC renewal for Tower C (due Jun 02)</li>
+                <li><input type="checkbox" /> Environmental clearance update for basement expansion</li>
+                <li><input type="checkbox" checked /> Buyer allotment letter template legal-reviewed</li>
+              </ul>
+              <div class="script-box">
+                <h4>Legal Risk Signal</h4>
+                <p>
+                  3 resale transfer requests are blocked due to incomplete transfer deed stamp verification.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="module-view" id="finance">
+          <div class="kpi-grid finance-kpi">
+            <article class="kpi-card">
+              <p class="kpi-label">Cash In Bank</p>
+              <h3 class="kpi-value">Tk 6.4 Cr</h3>
+              <p class="kpi-meta">Across 4 accounts</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Accounts Payable</p>
+              <h3 class="kpi-value">Tk 2.1 Cr</h3>
+              <p class="kpi-meta alert">17 vendor bills pending</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Receivable (Due)</p>
+              <h3 class="kpi-value">Tk 3.7 Cr</h3>
+              <p class="kpi-meta">Next 45 days</p>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Ledger Snapshot</h3>
+                <span>Real-time finance</span>
+              </div>
+              <div class="table-wrap compact">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Account</th>
+                      <th>Dr</th>
+                      <th>Cr</th>
+                      <th>Narration</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2026-05-23</td>
+                      <td>Bank - BRAC Main</td>
+                      <td>Tk 0</td>
+                      <td>Tk 18,50,000</td>
+                      <td>Installment collection batch</td>
+                    </tr>
+                    <tr>
+                      <td>2026-05-23</td>
+                      <td>Civil Contractor Payable</td>
+                      <td>Tk 9,20,000</td>
+                      <td>Tk 0</td>
+                      <td>Running bill approval - Tower B</td>
+                    </tr>
+                    <tr>
+                      <td>2026-05-22</td>
+                      <td>Marketing Expense</td>
+                      <td>Tk 2,75,000</td>
+                      <td>Tk 0</td>
+                      <td>Digital ad campaign payout</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Channel-wise Collection</h3>
+                <span>Payment mix</span>
+              </div>
+              <ul class="channel-list">
+                <li>
+                  <div>
+                    <h4>Bank Transfer</h4>
+                    <p>Tk 8.1 Cr</p>
+                  </div>
+                  <span>63%</span>
+                </li>
+                <li>
+                  <div>
+                    <h4>bKash Merchant</h4>
+                    <p>Tk 2.7 Cr</p>
+                  </div>
+                  <span>21%</span>
+                </li>
+                <li>
+                  <div>
+                    <h4>Nagad Merchant</h4>
+                    <p>Tk 1.2 Cr</p>
+                  </div>
+                  <span>9%</span>
+                </li>
+                <li>
+                  <div>
+                    <h4>Cheque</h4>
+                    <p>Tk 0.8 Cr</p>
+                  </div>
+                  <span>7%</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="module-view" id="landowner">
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>JV Ratio Matrix</h3>
+                <span>Landowner vs Developer share</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Project</th>
+                      <th>Landowner Share</th>
+                      <th>Developer Share</th>
+                      <th>Unsold JV Stock</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Purbachal Skyline</td>
+                      <td>43%</td>
+                      <td>57%</td>
+                      <td>12 units</td>
+                      <td><span class="pill ok">Aligned</span></td>
+                    </tr>
+                    <tr>
+                      <td>Uttara Lakeside</td>
+                      <td>45%</td>
+                      <td>55%</td>
+                      <td>8 units</td>
+                      <td><span class="pill warn">Reconciliation Due</span></td>
+                    </tr>
+                    <tr>
+                      <td>Chattogram Bay</td>
+                      <td>40%</td>
+                      <td>60%</td>
+                      <td>19 units</td>
+                      <td><span class="pill ok">Aligned</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Landowner Statement</h3>
+                <span>Auto payout insights</span>
+              </div>
+              <div class="statement">
+                <p><strong>Landowner Group:</strong> M/S Rahman Holdings</p>
+                <p><strong>Earned Share:</strong> Tk 5,84,00,000</p>
+                <p><strong>Disbursed:</strong> Tk 4,21,00,000</p>
+                <p><strong>Payable:</strong> Tk 1,63,00,000</p>
+                <p><strong>Next Settlement:</strong> 2026-06-07</p>
+              </div>
+              <button class="primary-btn">Generate Payout Note</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="module-view" id="customer-care">
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Customer Ticket Desk</h3>
+                <span>Post-booking service</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Ticket ID</th>
+                      <th>Customer</th>
+                      <th>Topic</th>
+                      <th>Raised</th>
+                      <th>SLA</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>SUP-4412</td>
+                      <td>Sadia Rahman</td>
+                      <td>Parking allotment mismatch</td>
+                      <td>2026-05-21</td>
+                      <td>48h</td>
+                      <td><span class="pill warn">In Progress</span></td>
+                    </tr>
+                    <tr>
+                      <td>SUP-4418</td>
+                      <td>Imran Hossain</td>
+                      <td>Installment receipt correction</td>
+                      <td>2026-05-22</td>
+                      <td>24h</td>
+                      <td><span class="pill ok">Resolved</span></td>
+                    </tr>
+                    <tr>
+                      <td>SUP-4421</td>
+                      <td>Nusrat Jahan</td>
+                      <td>Handover date query</td>
+                      <td>2026-05-23</td>
+                      <td>12h</td>
+                      <td><span class="pill danger">New</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Broadcast Center</h3>
+                <span>SMS + Email campaign</span>
+              </div>
+              <form class="form-grid" id="broadcastForm">
+                <label>
+                  Audience Segment
+                  <select name="segment">
+                    <option>Installment due in 7 days</option>
+                    <option>Site visit scheduled customers</option>
+                    <option>Handover in next quarter</option>
+                  </select>
+                </label>
+                <label class="full-row">
+                  Message Template
+                  <textarea name="message" rows="4">
+প্রিয় গ্রাহক, আপনার পরবর্তী কিস্তির পরিমাণ Tk 2,15,000 যা ৩০ মে ২০২৬ এর মধ্যে পরিশোধযোগ্য। ধন্যবাদ - Autolinium ERP Desk
+                  </textarea>
+                </label>
+                <button class="primary-btn" type="submit">Send Campaign</button>
+              </form>
+              <p class="note" id="broadcastNote">No campaign sent yet.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="module-view" id="reporting">
+          <div class="panel">
+            <div class="panel-head">
+              <h3>Board Level Analytics</h3>
+              <span>Snapshot for decision makers</span>
+            </div>
+            <div class="report-grid">
+              <article>
+                <h4>Sales Velocity</h4>
+                <p>Average 14.8 units/month</p>
+                <span>Improved from 11.2 last quarter</span>
+              </article>
+              <article>
+                <h4>Collection Efficiency</h4>
+                <p>91.4%</p>
+                <span>Recovery drive improved by 6.2%</span>
+              </article>
+              <article>
+                <h4>Construction Schedule Adherence</h4>
+                <p>87.9%</p>
+                <span>Weather impact adjusted baseline</span>
+              </article>
+              <article>
+                <h4>Customer Satisfaction Index</h4>
+                <p>4.4 / 5</p>
+                <span>Top complaint: document turnaround</span>
+              </article>
+            </div>
+          </div>
+
+          <div class="split-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Auto Report Composer</h3>
+                <span>Investor-ready</span>
+              </div>
+              <form id="reportForm" class="form-grid">
+                <label>
+                  Report Window
+                  <select name="window">
+                    <option>Monthly Board Pack</option>
+                    <option>Quarterly Performance Pack</option>
+                    <option>Project-wise Cashflow Pack</option>
+                  </select>
+                </label>
+                <label>
+                  Include Sections
+                  <select name="sections">
+                    <option>Sales + Collection + Construction</option>
+                    <option>Full ERP Executive Pack</option>
+                    <option>Collections Focused</option>
+                  </select>
+                </label>
+                <button class="primary-btn" type="submit">Generate Executive Summary</button>
+              </form>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <h3>Generated Summary</h3>
+                <span>One-click briefing</span>
+              </div>
+              <div class="summary-output" id="reportOutput">
+                Click "Generate Executive Summary" to create a board-ready narrative.
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop hidden" id="taskModalBackdrop">
+      <div class="modal-card">
+        <h3>Create Quick Task</h3>
+        <form id="quickTaskForm">
+          <label>
+            Task Title
+            <input required name="taskTitle" type="text" placeholder="e.g. Call overdue customer B-09" />
+          </label>
+          <label>
+            Owner
+            <select name="taskOwner">
+              <option>Accounts Team</option>
+              <option>Sales Team</option>
+              <option>Legal Team</option>
+              <option>Site Team</option>
+            </select>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="ghost-btn" id="closeTaskModal">Cancel</button>
+            <button type="submit" class="primary-btn">Add Task</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
